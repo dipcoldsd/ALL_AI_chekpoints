@@ -1,0 +1,86 @@
+<!-- after cursor -->
+
+<!-- Analyze this HTML/CSS snippet.
+Identify layout bugs, typos, and structural issues.
+Fix the errors and refactor the code into a clean, reusable pricing card component.
+Improve styling, readability, and reusability while keeping it in pure HTML and CSS.
+ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pricing Card Component</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #f4f4f4;
+padding: 40px;
+}
+
+.card {
+width: 300px;
+margin: auto;
+background-color: #fff;
+box-shadow: 0 0 10px rgba(0,0,0,0.15);
+padding: 20px;
+border-radius: 8px;
+text-align: center;
+}
+
+.card-title {
+font-size: 22px;
+font-weight: bold;
+margin-bottom: 10px;
+}
+
+.card-price {
+font-size: 20px;
+color: green;
+margin-bottom: 15px;
+}
+
+.card-features {
+list-style: none;
+padding: 0;
+margin: 0 0 20px 0;
+}
+
+.card-features li {
+padding: 6px 0;
+border-bottom: 1px solid #eee;
+}
+
+.card-button {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+
+.card-button:hover {
+background: darkblue;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="card-title">Basic Plan</div>
+  <div class="card-price">$9.99 / month</div>
+
+  <ul class="card-features">
+    <li>1 GB Storage</li>
+    <li>Basic Support</li>
+    <li>All Core Features</li>
+  </ul>
+
+  <button class="card-button">Start Trial</button>
+</div>
+
+</body>
+</html>

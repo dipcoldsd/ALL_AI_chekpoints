@@ -1,0 +1,11 @@
+{
+    "name": "final-ai",
+    "version": "1.0.0",
+    "description": "",
+    "scripts": {
+        "dev": "npm run dev --prefix todo-app"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC"
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Gallery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --card: #ffffff;
+      --text: #222;
+      --accent: #6366f1;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e5e7eb;
+      --accent: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .toggle {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+
+    .toggle:hover {
+      transform: scale(1.05);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.6s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      margin: 0.5rem 0;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    .price {
+      font-weight: bold;
+      margin-top: 0.75rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Product Showcase</h1>
+    <button class="toggle" id="themeToggle">Toggle Theme</button>
+  </header>
+
+  <section class="gallery">
+    <div class="card">
+      <img src="https://picsum.photos/400/250?1" alt="Product 1">
+      <h3>Wireless Headphones</h3>
+      <p>High-quality sound with noise cancellation.</p>
+      <div class="price">$149</div>
+    </div>
+
+    <div class="card">
+      <img src="https://picsum.photos/400/250?2" alt="Product 2">
+      <h3>Smart Watch</h3>
+      <p>Track your fitness and notifications in style.</p>
+      <div class="price">$199</div>
+    </div>
+
+    <div class="card">
+      <img src="https://picsum.photos/400/250?3" alt="Product 3">
+      <h3>Gaming Mouse</h3>
+      <p>Precision and comfort for competitive play.</p>
+      <div class="price">$79</div>
+    </div>
+  </section>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+    const cards = document.querySelectorAll(".card");
+
+    // Load saved theme
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem(
+        "theme",
+        document.body.classList.contains("dark") ? "dark" : "light"
+      );
+    });
+
+    // Fade-in animation
+    window.addEventListener("load", () => {
+      cards.forEach((card, i) => {
+        setTimeout(() => card.classList.add("show"), i * 150);
+      });
+    });
+  </script>
+</body>
+</html>
